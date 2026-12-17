@@ -23,9 +23,7 @@ def add_task(task: Task):
     }
 
 @app.get("/tasks")
-def get_all_tasks(
-    status: Optional[Literal["pending", "in_progress", "completed"]] = None
-):
+def get_all_tasks(status: str = None):
     if status:
         return [task for task in tasks if task.status == status]
 
